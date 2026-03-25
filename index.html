@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RGB Generator</title>
+<style>
+  body {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    font-family: Arial;
+    transition: 0.3s;
+  }
+  button { padding: 10px; cursor: pointer; }
+</style>
+</head>
+
+<body>
+
+<h2 id="color">rgb(0,0,0)</h2>
+<button id="btn">Generate</button>
+
+</body>
+</html>
+<script>
+const btn = document.getElementById("btn");
+const text = document.getElementById("color");
+
+btn.onclick = () => {
+  let r = Math.random()*256|0,
+      g = Math.random()*256|0,
+      b = Math.random()*256|0;
+
+  let rgb = `rgb(${r},${g},${b})`;
+  text.textContent = rgb;
+  document.body.style.background = rgb;
+};
+</script>
